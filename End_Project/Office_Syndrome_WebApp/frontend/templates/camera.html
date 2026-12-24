@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card camera-card">
+  <div class="camera-heading">
+    <div>
+      <h2>ภาพสดจากกล้องตรวจจับ</h2>
+      <p id="cameraStatus" class="muted" role="status">กำลังตรวจสอบกล้อง…</p>
+    </div>
+    <div class="camera-actions">
+      <button id="startCamera" type="button">เริ่มกล้อง</button>
+      <button id="stopCamera" type="button" class="button-secondary">หยุดกล้อง</button>
+    </div>
+  </div>
+  <div class="camera-feed-stage">
+    <img id="cameraFeed" class="camera-feed" src="/api/v1/camera/stream"
+         alt="ภาพสดจากกล้องที่ใช้ตรวจจับท่านั่ง" hidden>
+    <div id="cameraPlaceholder" class="camera-placeholder" role="status">
+      <strong>ยังไม่มีภาพจากกล้อง</strong>
+      <span>เริ่มกล้องจากปุ่มด้านบน หรือรอให้ camera.py ส่งภาพ</span>
+    </div>
+  </div>
+  <p id="cameraLastSeen" class="muted"></p>
+  <p id="cameraControlMessage" class="muted" role="status"></p>
+</section>
+
+<section class="card camera-device-status">
+  <h2>สถานะข้อมูลตรวจจับ</h2>
+  <p id="deviceStatus" class="muted" role="status">กำลังตรวจสอบอุปกรณ์…</p>
+  <p id="deviceLastSeen" class="muted"></p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}" defer></script>
+{% endblock %}

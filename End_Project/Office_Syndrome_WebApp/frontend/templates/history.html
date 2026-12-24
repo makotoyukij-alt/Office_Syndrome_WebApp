@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+{% block content %}
+<section class="card">
+  <form id="historyFilters" class="filters">
+    <label>วันที่
+      <input id="historyDate" name="date" type="date">
+    </label>
+    <label>ประเภทเหตุการณ์
+      <select id="historyEventType" name="event_type">
+        <option value="ALL">ทั้งหมด</option>
+        <option value="WARNING">ท่าเสี่ยง</option>
+        <option value="GOOD">ท่าปกติ</option>
+        <option value="NO_PERSON">ไม่พบคน</option>
+      </select>
+    </label>
+    <button type="submit">ค้นหา</button>
+  </form>
+  <p id="historyMessage" class="muted" role="status">กำลังโหลดประวัติ…</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>เวลา</th><th>อุปกรณ์</th><th>สถานะท่า</th>
+          <th>สถานะร่างกาย</th><th>มุมคอ</th><th>เวลาท่าเสี่ยง</th>
+        </tr>
+      </thead>
+      <tbody id="historyRows"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}" defer></script>
+{% endblock %}

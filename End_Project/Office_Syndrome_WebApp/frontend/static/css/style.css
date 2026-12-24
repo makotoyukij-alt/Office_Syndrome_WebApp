@@ -1,0 +1,52 @@
+:root {
+  --bg: #f4f7fb; --card: #ffffff; --text: #1f2a37; --muted: #6b7a90;
+  --primary: #2f80ed; --side: #12263f; --side-text: #cfe0f5; --radius: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", "Noto Sans Thai", sans-serif; background: var(--bg); color: var(--text); }
+
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 240px; background: var(--side); padding: 20px 14px; transition: transform .25s; z-index: 10; }
+.brand { color: #fff; font-weight: 700; font-size: 1.15rem; margin: 4px 10px 24px; }
+.sidebar nav a { display: block; padding: 11px 14px; margin-bottom: 4px; border-radius: 10px; color: var(--side-text); text-decoration: none; }
+.sidebar nav a:hover { background: rgba(255,255,255,.08); }
+.sidebar nav a.active { background: var(--primary); color: #fff; }
+
+.main { margin-left: 240px; }
+.topbar { display: flex; align-items: center; gap: 12px; padding: 18px 28px; }
+.topbar h1 { margin: 0; font-size: 1.4rem; }
+.menu-btn { display: none; border: 0; background: var(--card); border-radius: 10px; font-size: 1.3rem; padding: 6px 12px; cursor: pointer; }
+.content { padding: 0 28px 28px; }
+
+.card { background: var(--card); border-radius: var(--radius); padding: 22px; box-shadow: 0 2px 10px rgba(20,40,80,.06); }
+.card h2 { margin-top: 0; }
+.muted { color: var(--muted); }
+.logout-form { margin-left: auto; }
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.login-card { width: min(100%, 420px); padding: 28px; border-radius: var(--radius); background: var(--card); box-shadow: 0 2px 10px rgba(20,40,80,.08); }
+.login-card h1 { margin-top: 0; }
+.login-form { display: grid; gap: 16px; }
+.login-form label { display: grid; gap: 6px; }
+.login-form input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+.login-form button, .logout-form button { padding: 9px 14px; border: 0; border-radius: 8px; background: var(--primary); color: #fff; font: inherit; cursor: pointer; }
+.login-error { padding: 10px 12px; border-radius: 8px; background: #fee2e2; color: #991b1b; }
+.camera-card { margin-bottom: 20px; }
+.camera-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.camera-heading h2 { margin-bottom: 6px; }
+.camera-actions { display: flex; gap: 8px; }
+.camera-actions button { padding: 9px 14px; border: 0; border-radius: 8px; background: var(--primary); color: #fff; font: inherit; cursor: pointer; }
+.camera-actions .button-secondary { background: #475569; }
+.camera-actions button:disabled { opacity: .55; cursor: not-allowed; }
+.camera-feed-stage { position: relative; display: grid; min-height: 260px; place-items: center; overflow: hidden; border-radius: 10px; background: #0f172a; }
+.camera-feed { display: block; width: 100%; max-height: min(72vh, 720px); object-fit: contain; }
+.camera-feed[hidden], .camera-placeholder[hidden] { display: none; }
+.camera-placeholder { display: grid; gap: 8px; padding: 32px; color: #e2e8f0; text-align: center; }
+.camera-device-status { margin-bottom: 20px; }
+
+@media (max-width: 800px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: none; }
+  .main { margin-left: 0; }
+  .menu-btn { display: block; }
+  .topbar, .content { padding-left: 16px; padding-right: 16px; }
+  .camera-heading { flex-direction: column; }
+}

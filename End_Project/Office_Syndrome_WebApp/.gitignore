@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+database/*.db
+.pytest_cache/
+posture_capture/*.sqlite3
+posture_capture/posture_alert.jpg

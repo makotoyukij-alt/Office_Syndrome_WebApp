@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+{% block content %}
+<section class="metrics-grid" id="dashboard">
+  <article class="card metric-card">
+    <span class="muted">สถานะล่าสุด</span>
+    <strong id="latestStatus">กำลังโหลด…</strong>
+  </article>
+  <article class="card metric-card">
+    <span class="muted">อุปกรณ์</span>
+    <strong id="deviceStatus">กำลังตรวจสอบ…</strong>
+    <small id="deviceLastSeen" class="muted"></small>
+  </article>
+  <article class="card metric-card">
+    <span class="muted">ช่วงท่าเสี่ยงวันนี้</span>
+    <strong id="warningCount">—</strong>
+  </article>
+  <article class="card metric-card">
+    <span class="muted">เวลาสะสมในท่าเสี่ยง</span>
+    <strong id="riskDuration">—</strong>
+  </article>
+</section>
+
+<section class="card dashboard-latest">
+  <div class="section-heading">
+    <h2>ข้อมูลล่าสุด</h2>
+    <span id="lastUpdated" class="muted">รอข้อมูลจากอุปกรณ์</span>
+  </div>
+  <p id="dashboardMessage" class="muted" role="status">กำลังโหลดข้อมูล…</p>
+  <dl class="detection-details">
+    <div><dt>อุปกรณ์</dt><dd id="latestDevice">—</dd></div>
+    <div><dt>สถานะร่างกาย</dt><dd id="bodyStatus">—</dd></div>
+    <div><dt>มุมคอ</dt><dd id="headAngle">—</dd></div>
+    <div><dt>วันที่</dt><dd id="summaryDate">—</dd></div>
+  </dl>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}

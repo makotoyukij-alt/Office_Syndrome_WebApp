@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+{% endblock %}
+{% block content %}
+<section class="card assistant-panel">
+  <h2>ผู้ช่วยสุขภาพและท่านั่ง</h2>
+  <p class="muted">ตอบจากสถิติในระบบและคำแนะนำสุขภาพทั่วไป ประวัติแชทเก็บใน SQLite ของเครื่องนี้ ไม่ส่งให้ AI ภายนอก และไม่ใช้วินิจฉัยโรค</p>
+  <div id="assistantQuestions" class="question-list" aria-label="คำถาม"></div>
+  <button id="loadOlderMessages" type="button" class="button-secondary" hidden>โหลดแชทเก่า</button>
+  <div id="assistantChatLog" class="assistant-chat-log" aria-live="polite"></div>
+  <p id="assistantMessage" class="muted" role="status"></p>
+  <form id="assistantForm" class="assistant-chat-form">
+    <label class="sr-only" for="assistantInput">พิมพ์คำถามสุขภาพหรือท่านั่ง</label>
+    <textarea id="assistantInput" maxlength="1000" rows="2"
+              placeholder="ถามเรื่องท่านั่ง อาการจากการทำงาน หรือสถิติวันนี้…" required></textarea>
+    <button id="assistantSend" type="submit">ส่ง</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/assistant.js') }}" defer></script>
+{% endblock %}

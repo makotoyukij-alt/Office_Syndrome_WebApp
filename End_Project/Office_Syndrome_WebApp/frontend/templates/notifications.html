@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="section-heading">
+    <div>
+      <h2>การแจ้งเตือน</h2>
+      <p class="muted">ยังไม่อ่าน <strong id="unreadCount">0</strong> รายการ</p>
+    </div>
+    <button id="enableBrowserNotifications" type="button">
+      เปิดการแจ้งเตือนบนเบราว์เซอร์
+    </button>
+  </div>
+  <p id="notificationMessage" class="muted" role="status">กำลังโหลด…</p>
+  <ul id="notificationList" class="notification-list"></ul>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/notifications.js') }}" defer></script>
+{% endblock %}

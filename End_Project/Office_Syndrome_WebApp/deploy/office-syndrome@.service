@@ -1,0 +1,19 @@
+[Unit]
+Description=Office Syndrome Monitor for user %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/home/%i/Office_Syndrome_WebApp
+EnvironmentFile=/home/%i/Office_Syndrome_WebApp/.env
+Environment=CAMERA_HEADLESS=1
+ExecStart=/home/%i/Office_Syndrome_WebApp/.venv/bin/python /home/%i/Office_Syndrome_WebApp/main.py
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,141 @@
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metric-card {
+  display: grid;
+  gap: 10px;
+}
+
+.metric-card strong {
+  font-size: 1.4rem;
+}
+
+.dashboard-latest h2,
+.section-heading h2 {
+  margin: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.detection-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.detection-details div {
+  padding: 12px;
+  background: #f4f7fb;
+  border-radius: 10px;
+}
+
+.detection-details dt {
+  color: #6b7a90;
+  font-size: .9rem;
+}
+
+.detection-details dd {
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+
+.filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.filters label {
+  display: grid;
+  gap: 5px;
+}
+
+input, select, button {
+  font: inherit;
+}
+
+input, select {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+button {
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #2f80ed;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d69ce;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5eaf1;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: #526174;
+  background: #f4f7fb;
+}
+
+.notification-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notification {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #e5eaf1;
+  border-left: 4px solid #ed9b2f;
+  border-radius: 10px;
+}
+
+.notification.read {
+  border-left-color: #9aa8b8;
+  opacity: .75;
+}
+
+.notification p {
+  margin: 6px 0;
+}
+
+@media (max-width: 600px) {
+  .section-heading, .notification {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
